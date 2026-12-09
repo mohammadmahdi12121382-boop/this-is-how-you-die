@@ -7,7 +7,7 @@ config_version=5
 config/name="Thus Is How You Die"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/version="1.0.0"
+config/version="1.0.1"
 boot_splash/bg_color=Color(0.027451, 0.027451, 0.047059, 1)
 config/icon="res://icon.svg"
 

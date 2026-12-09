@@ -9,7 +9,7 @@ extends Node
 
 signal status_changed(text: String, can_download: bool)
 
-const VERSION := "1.0.0"
+const VERSION := "1.0.1"
 const MANIFEST_URL := "https://raw.githubusercontent.com/mohammadmahdi12121382-boop/this-is-how-you-die/main/update.json"
 
 var last_status := ""
