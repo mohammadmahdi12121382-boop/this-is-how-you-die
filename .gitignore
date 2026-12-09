@@ -5,6 +5,8 @@ export.cfg
 export_presets.cfg
 *.translation
 *.tmp
+build/
+*.idsig
 
 # OS
 .DS_Store

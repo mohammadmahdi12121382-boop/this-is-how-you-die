@@ -5,6 +5,9 @@ class_name MainMenu
 signal start_pressed
 
 var _settings: SettingsPanel
+var _update_button: Button
+var _update_label: Label
+var _update_ready := false
 
 
 func _ready() -> void:
@@ -79,8 +82,41 @@ func _ready() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hint)
 
+	var gap3 := Control.new()
+	gap3.custom_minimum_size = Vector2(0, 14)
+	vb.add_child(gap3)
+
+	_update_button = UIStyle.button("CHECK FOR UPDATES", 16)
+	_update_button.custom_minimum_size = Vector2(380, 44)
+	_update_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_update_button.pressed.connect(_on_update_pressed)
+	vb.add_child(_update_button)
+
+	_update_label = UIStyle.label("VERSION %s" % Updater.VERSION, 14, UIStyle.MUTED)
+	_update_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(_update_label)
+
 	_settings = SettingsPanel.new()
 	add_child(_settings)
+
+	Updater.status_changed.connect(_on_update_status)
+	if Updater.last_status != "":
+		_on_update_status(Updater.last_status, Updater.update_available)
+
+
+func _on_update_pressed() -> void:
+	Audio.play("click")
+	if _update_ready:
+		Updater.open_download()
+	else:
+		Updater.check()
+
+
+func _on_update_status(text: String, can_download: bool) -> void:
+	_update_ready = can_download
+	_update_label.text = text
+	_update_label.add_theme_color_override("font_color", UIStyle.GREEN if can_download else UIStyle.MUTED)
+	_update_button.text = "DOWNLOAD UPDATE" if can_download else "CHECK FOR UPDATES"
 
 
 func _record_text() -> String:
