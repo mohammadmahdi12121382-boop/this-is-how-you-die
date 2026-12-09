@@ -1,0 +1,36 @@
+; Engine configuration file.
+; Thus Is How You Die - 2D survivor roguelite
+config_version=5
+
+[application]
+
+config/name="Thus Is How You Die"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/bg_color=Color(0.027451, 0.027451, 0.047059, 1)
+config/icon="res://icon.svg"
+
+[autoload]
+
+Config="*res://scripts/config.gd"
+SaveData="*res://scripts/save_data.gd"
+Audio="*res://scripts/audio_manager.gd"
+TouchInput="*res://scripts/touch_input.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.027451, 0.027451, 0.047059, 1)
+
+[physics]
+
+common/physics_ticks_per_second=60
