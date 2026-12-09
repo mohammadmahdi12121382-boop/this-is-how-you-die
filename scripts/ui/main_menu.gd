@@ -1,0 +1,93 @@
+extends Control
+class_name MainMenu
+## Title screen: start, settings and the best record.
+
+signal start_pressed
+
+var _settings: SettingsPanel
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	var bg := ColorRect.new()
+	bg.color = UIStyle.BG
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	var glow := ColorRect.new()
+	glow.color = Color(0.55, 0.10, 0.08, 0.16)
+	glow.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	glow.offset_bottom = 240.0
+	add_child(glow)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 8)
+	center.add_child(vb)
+
+	var title_a := UIStyle.label("THUS IS", 60, UIStyle.GOLD)
+	title_a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_a.custom_minimum_size = Vector2(560, 0)
+	vb.add_child(title_a)
+
+	var title_b := UIStyle.label("HOW YOU DIE", 60, UIStyle.ACCENT)
+	title_b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_b.custom_minimum_size = Vector2(560, 0)
+	vb.add_child(title_b)
+
+	var tagline := UIStyle.label("SURVIVE THE DARK FOR TEN MINUTES", 18, UIStyle.MUTED)
+	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(tagline)
+
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 34)
+	vb.add_child(gap)
+
+	var start := UIStyle.button("START RUN", 26)
+	start.custom_minimum_size = Vector2(380, 66)
+	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	start.pressed.connect(func() -> void:
+		Audio.play("click")
+		start_pressed.emit()
+	)
+	vb.add_child(start)
+
+	var settings := UIStyle.button("SETTINGS", 22)
+	settings.custom_minimum_size = Vector2(380, 56)
+	settings.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	settings.pressed.connect(func() -> void:
+		Audio.play("click")
+		_settings.open()
+	)
+	vb.add_child(settings)
+
+	var gap2 := Control.new()
+	gap2.custom_minimum_size = Vector2(0, 26)
+	vb.add_child(gap2)
+
+	var record := UIStyle.label(_record_text(), 18, UIStyle.MUTED)
+	record.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(record)
+
+	var hint := UIStyle.label("WASD / ARROWS to move.  Aiming and shooting are automatic.", 15, Color(0.55, 0.53, 0.64))
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(hint)
+
+	_settings = SettingsPanel.new()
+	add_child(_settings)
+
+
+func _record_text() -> String:
+	if SaveData.best_score <= 0:
+		return "NO RECORD YET"
+	var minutes := int(SaveData.best_time) / 60
+	var seconds := int(SaveData.best_time) % 60
+	return "BEST  %d pts   |   %02d:%02d   |   %d kills   |   LV %d" % [
+		SaveData.best_score, minutes, seconds, SaveData.best_kills, SaveData.best_level
+	]
